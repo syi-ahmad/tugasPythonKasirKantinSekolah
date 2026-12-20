@@ -1,0 +1,1 @@
+# Riwayat transaksi akan tersimpan otomatis di sini.
