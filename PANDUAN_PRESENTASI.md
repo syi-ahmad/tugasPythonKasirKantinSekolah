@@ -37,7 +37,7 @@ Sebelum merekam:
 
 ### Penutup (2:25–2:55)
 
-"Program ini dibangun menggunakan materi Python dasar, yaitu perulangan `while`, percabangan `if`, `elif`, dan `else`, fungsi dengan docstring, list dan dictionary, pengolahan file teks, serta `try-except`. Program ini masih sederhana dan bisa dikembangkan lagi, misalnya dengan fitur menambah barang baru atau mencetak struk. Terima kasih sudah menonton. Wassalamualaikum warahmatullahi wabarakatuh."
+"Program ini dibangun menggunakan materi Python dasar, yaitu perulangan `while`, percabangan `if`, `elif`, dan `else`, fungsi, list dan dictionary, pengolahan file teks, serta `try-except`. Program ini masih sederhana dan bisa dikembangkan lagi, misalnya dengan fitur menambah barang baru atau mencetak struk. Terima kasih sudah menonton. Wassalamualaikum warahmatullahi wabarakatuh."
 
 ## Urutan Demonstrasi Program
 

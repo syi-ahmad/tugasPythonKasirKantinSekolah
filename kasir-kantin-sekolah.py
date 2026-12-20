@@ -31,7 +31,6 @@ def input_ya_tidak(pesan):
 
 
 def muat_stok(nama_file):
-    """Membaca data stok dari file teks."""
     data_stok = {}
 
     try:
@@ -120,7 +119,6 @@ def hitung_diskon_promo(kode_promo, total_setelah_member):
 
 
 def input_banyak_barang(data_stok):
-    """Meminta daftar barang yang dibeli dan memeriksa stoknya."""
     daftar_item = []
 
     print("\nKetik nama barang sesuai daftar stok.")
@@ -200,7 +198,6 @@ def simpan_transaksi(nama_file, transaksi):
 
 
 def baca_riwayat(nama_file):
-    """Membaca riwayat transaksi dari file."""
     daftar_transaksi = []
     transaksi = None
 
@@ -303,7 +300,6 @@ def tampilkan_laporan(nama_file):
 
 
 def proses_transaksi(data_stok, daftar_item):
-    """Menghitung total, memproses pembayaran, dan menyimpan transaksi."""
     subtotal = 0
     for item in daftar_item:
         subtotal += item["subtotal"]
@@ -395,7 +391,6 @@ def tampilkan_ringkasan_sesi(daftar_transaksi):
 
 
 def main():
-    """Menjalankan menu utama kasir sampai pengguna memilih keluar."""
     data_stok = muat_stok(FILE_STOK)
     transaksi_sesi = []
 

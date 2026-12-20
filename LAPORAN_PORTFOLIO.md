@@ -102,7 +102,7 @@ Format file data:
 |---|---|
 | Perulangan `while` untuk menu/alur | Menu utama di `main()`, input angka, input barang, dan pembayaran. |
 | `if`, `elif`, `else` | Percabangan menu di `main()`, validasi input, dan perhitungan diskon. |
-| Minimal 3 fungsi ber-docstring | Ada 15 fungsi; docstring ditulis pada fungsi utama: `muat_stok`, `input_banyak_barang`, `baca_riwayat`, `proses_transaksi`, dan `main`. |
+| Minimal 3 fungsi ber-docstring | Belum terpenuhi: kode saat ini tidak memakai docstring. |
 | List, dict, atau tuple | `data_stok` (dict), `daftar_item` (list of dict), `transaksi_sesi` (list), `jumlah_dipilih` (dict), serta tuple `("ya", "y")` dan `("tidak", "t")`. |
 | Membaca/menyimpan file `.txt` | `muat_stok`, `simpan_stok`, `simpan_transaksi`, dan `baca_riwayat`. |
 | `try-except` | Di `input_angka`, `muat_stok`, `simpan_stok`, `simpan_transaksi`, dan `baca_riwayat`. |
