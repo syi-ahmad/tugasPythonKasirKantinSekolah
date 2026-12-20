@@ -4,66 +4,51 @@ FILE_STOK = "stok_barang.txt"
 FILE_RIWAYAT = "riwayat_transaksi.txt"
 
 
-def input_angka(pesan, minimal=1, default=None):
-    """Meminta input angka bulat; jika default diisi, Enter memakai nilai default."""
+def input_angka(pesan, minimal=1, nilai_default=None):
     while True:
         teks = input(pesan).strip()
-
-        if teks == "" and default is not None:
-            return default
-
+        if teks == "" and nilai_default is not None:
+            return nilai_default
         try:
             angka = int(teks)
         except ValueError:
             print("Input harus berupa angka bulat. Coba lagi.")
             continue
-
         if angka < minimal:
             print(f"Angka minimal {minimal}. Coba lagi.")
             continue
-
         return angka
 
 
 def input_ya_tidak(pesan):
-    """Meminta jawaban ya/tidak dan mengembalikan True atau False."""
     while True:
         jawaban = input(pesan).strip().lower()
-
         if jawaban in ("ya", "y"):
             return True
         if jawaban in ("tidak", "t"):
             return False
-
         print("Jawab dengan 'ya' atau 'tidak'.")
 
 
 def muat_stok(nama_file):
-    """Membaca data stok dari file teks menjadi dictionary."""
+    """Membaca data stok dari file teks."""
     data_stok = {}
 
     try:
         with open(nama_file, "r", encoding="utf-8") as file:
             for baris in file:
                 baris = baris.strip()
-
                 if baris == "" or baris.startswith("#"):
                     continue
 
-                bagian = baris.split("|")
-                if len(bagian) != 3:
-                    print(f"Baris stok dilewati karena format salah: {baris}")
-                    continue
-
-                nama = bagian[0].strip().title()
                 try:
-                    stok = int(bagian[1])
-                    harga = int(bagian[2])
+                    nama, stok, harga = baris.split("|")
+                    data_stok[nama.strip().title()] = {
+                        "stok": int(stok),
+                        "harga": int(harga),
+                    }
                 except ValueError:
-                    print(f"Baris stok dilewati karena angka salah: {baris}")
-                    continue
-
-                data_stok[nama] = {"stok": stok, "harga": harga}
+                    print(f"Baris stok dilewati: {baris}")
 
     except FileNotFoundError:
         print(f"File '{nama_file}' belum ada. Data stok dimulai kosong.")
@@ -74,7 +59,6 @@ def muat_stok(nama_file):
 
 
 def simpan_stok(nama_file, data_stok):
-    """Menyimpan seluruh data stok ke file teks."""
     try:
         with open(nama_file, "w", encoding="utf-8") as file:
             file.write("# Format: Nama Barang|Stok|Harga\n")
@@ -87,7 +71,6 @@ def simpan_stok(nama_file, data_stok):
 
 
 def tampilkan_stok(data_stok):
-    """Menampilkan daftar barang beserta stok dan harganya."""
     print("\n=== DAFTAR STOK BARANG ===")
 
     if not data_stok:
@@ -95,14 +78,10 @@ def tampilkan_stok(data_stok):
         return
 
     for nomor, (nama, info) in enumerate(data_stok.items(), start=1):
-        print(
-            f"{nomor}. {nama:<20} stok: {info['stok']:<4} "
-            f"harga: Rp {info['harga']:,}"
-        )
+        print(f"{nomor}. {nama} | stok: {info['stok']} | harga: Rp {info['harga']:,}")
 
 
 def tambah_stok(data_stok):
-    """Menambah stok satu barang, lalu menyimpan perubahan ke file."""
     tampilkan_stok(data_stok)
     if not data_stok:
         return
@@ -120,118 +99,100 @@ def tambah_stok(data_stok):
 
 
 def hitung_diskon_member(subtotal, status_member):
-    """Menghitung diskon member sebesar 5% dari subtotal."""
     if status_member:
         return int(subtotal * 0.05)
     return 0
 
 
 def hitung_diskon_promo(kode_promo, total_setelah_member):
-    """Menghitung diskon promo HEMAT5K jika kode dan syaratnya terpenuhi."""
     kode_promo = kode_promo.strip().upper()
-
     if kode_promo == "":
         return 0
-    if kode_promo != "HEMAT5K":
+    elif kode_promo != "HEMAT5K":
         print("Kode promo tidak valid.")
         return 0
-    if total_setelah_member < 5000:
+    elif total_setelah_member < 5000:
         print("Promo HEMAT5K butuh belanja minimal Rp5.000 setelah diskon member.")
         return 0
-
-    print("Kode promo HEMAT5K berhasil digunakan.")
-    return 5000
+    else:
+        print("Kode promo HEMAT5K berhasil digunakan.")
+        return 5000
 
 
 def input_banyak_barang(data_stok):
-    """Meminta daftar barang yang dibeli dan memeriksa stok setiap barang."""
+    """Meminta daftar barang yang dibeli dan memeriksa stoknya."""
     daftar_item = []
-    jumlah_dipilih = {}
 
     print("\nKetik nama barang sesuai daftar stok.")
     print("Ketik 'batal' untuk membatalkan barang terakhir.")
     print("Kosongkan nama barang lalu tekan Enter untuk selesai.")
 
     while True:
-        nama_mentah = input("\nNama barang: ")
-        nama_barang = " ".join(nama_mentah.split()).title()
+        nama = " ".join(input("\nNama barang: ").split()).title()
 
-        if nama_barang == "":
+        if nama == "":
             break
 
-        if nama_barang.lower() == "batal":
-            if not daftar_item:
+        if nama.lower() == "batal":
+            if daftar_item:
+                item = daftar_item.pop()
+                print(f"Barang '{item['nama']}' berhasil dibatalkan.")
+            else:
                 print("Belum ada barang yang bisa dibatalkan.")
-                continue
-
-            item_batal = daftar_item.pop()
-            nama_batal = item_batal["nama"]
-            jumlah_dipilih[nama_batal] -= item_batal["jumlah"]
-            if jumlah_dipilih[nama_batal] == 0:
-                del jumlah_dipilih[nama_batal]
-            print(f"Barang '{nama_batal}' berhasil dibatalkan.")
             continue
 
-        if nama_barang not in data_stok:
+        if nama not in data_stok:
             print("Barang tidak ada di daftar stok.")
             continue
 
-        info = data_stok[nama_barang]
-        sisa_stok = info["stok"] - jumlah_dipilih.get(nama_barang, 0)
+        info = data_stok[nama]
+        sudah_dipilih = 0
+        for item in daftar_item:
+            if item["nama"] == nama:
+                sudah_dipilih += item["jumlah"]
 
+        sisa_stok = info["stok"] - sudah_dipilih
         if sisa_stok <= 0:
-            print(f"Stok {nama_barang} habis.")
+            print(f"Stok {nama} habis.")
             continue
 
-        print(
-            f"Harga {nama_barang}: Rp {info['harga']:,} "
-            f"| stok tersedia: {sisa_stok}"
-        )
-        while True:
+        print(f"Harga {nama}: Rp {info['harga']:,} | stok tersedia: {sisa_stok}")
+        jumlah = input_angka("Jumlah beli: ", 1)
+        while jumlah > sisa_stok:
+            print(f"Stok tidak cukup. Sisa stok {nama}: {sisa_stok}.")
             jumlah = input_angka("Jumlah beli: ", 1)
-            if jumlah <= sisa_stok:
-                break
-            print(f"Stok tidak cukup. Sisa stok {nama_barang}: {sisa_stok}.")
 
         harga = input_angka(
             f"Harga satuan (Rp) [Enter = {info['harga']:,}]: ",
             1,
             info["harga"],
         )
-        subtotal = jumlah * harga
         daftar_item.append(
             {
-                "nama": nama_barang,
+                "nama": nama,
                 "jumlah": jumlah,
                 "harga": harga,
-                "subtotal": subtotal,
+                "subtotal": jumlah * harga,
             }
         )
-        jumlah_dipilih[nama_barang] = jumlah_dipilih.get(nama_barang, 0) + jumlah
-        print(f"Ditambahkan: {nama_barang} x{jumlah} = Rp {subtotal:,}")
+        print(f"Ditambahkan: {nama} x{jumlah} = Rp {jumlah * harga:,}")
 
     return daftar_item
 
 
 def simpan_transaksi(nama_file, transaksi):
-    """Menyimpan satu transaksi berhasil ke file riwayat."""
     try:
         with open(nama_file, "a", encoding="utf-8") as file:
             file.write(f"# Transaksi {transaksi['waktu']}\n")
-
             for item in transaksi["daftar_item"]:
                 file.write(
                     f"{item['nama']}|{item['jumlah']}|"
                     f"{item['harga']}|{item['subtotal']}\n"
                 )
-
             file.write(f"total={transaksi['total']}\n")
-            file.write(
-                f"diskon={transaksi['diskon_member'] + transaksi['diskon_promo']}\n"
-            )
+            file.write(f"diskon={transaksi['diskon']}\n")
             file.write(f"bayar={transaksi['bayar']}\n")
             file.write(f"kembalian={transaksi['kembalian']}\n\n")
-
         return True
     except OSError:
         print("Riwayat transaksi gagal disimpan.")
@@ -239,7 +200,7 @@ def simpan_transaksi(nama_file, transaksi):
 
 
 def baca_riwayat(nama_file):
-    """Membaca file riwayat dan mengembalikan daftar transaksi."""
+    """Membaca riwayat transaksi dari file."""
     daftar_transaksi = []
     transaksi = None
 
@@ -252,9 +213,7 @@ def baca_riwayat(nama_file):
                     if transaksi is not None:
                         daftar_transaksi.append(transaksi)
                         transaksi = None
-                    continue
-
-                if baris.startswith("# Transaksi"):
+                elif baris.startswith("# Transaksi"):
                     transaksi = {
                         "waktu": baris.replace("# Transaksi", "").strip(),
                         "daftar_item": [],
@@ -263,36 +222,25 @@ def baca_riwayat(nama_file):
                         "bayar": 0,
                         "kembalian": 0,
                     }
-                    continue
-
-                if transaksi is None:
-                    continue
-
-                if baris.startswith(("total=", "diskon=", "bayar=", "kembalian=")):
-                    kunci, nilai = baris.split("=", 1)
+                elif transaksi is not None:
                     try:
-                        transaksi[kunci] = int(nilai)
+                        if baris.startswith(
+                            ("total=", "diskon=", "bayar=", "kembalian=")
+                        ):
+                            kunci, nilai = baris.split("=", 1)
+                            transaksi[kunci] = int(nilai)
+                        else:
+                            nama, jumlah, harga, subtotal = baris.split("|")
+                            transaksi["daftar_item"].append(
+                                {
+                                    "nama": nama,
+                                    "jumlah": int(jumlah),
+                                    "harga": int(harga),
+                                    "subtotal": int(subtotal),
+                                }
+                            )
                     except ValueError:
                         print(f"Baris riwayat dilewati: {baris}")
-                    continue
-
-                bagian = baris.split("|")
-                if len(bagian) != 4:
-                    print(f"Baris riwayat dilewati: {baris}")
-                    continue
-
-                try:
-                    item = {
-                        "nama": bagian[0],
-                        "jumlah": int(bagian[1]),
-                        "harga": int(bagian[2]),
-                        "subtotal": int(bagian[3]),
-                    }
-                except ValueError:
-                    print(f"Baris riwayat dilewati: {baris}")
-                    continue
-
-                transaksi["daftar_item"].append(item)
 
         if transaksi is not None:
             daftar_transaksi.append(transaksi)
@@ -306,7 +254,6 @@ def baca_riwayat(nama_file):
 
 
 def tampilkan_laporan(nama_file):
-    """Menampilkan laporan pendapatan dan riwayat transaksi dari file."""
     daftar_transaksi = baca_riwayat(nama_file)
 
     print("\n=== LAPORAN PENDAPATAN ===")
@@ -321,7 +268,6 @@ def tampilkan_laporan(nama_file):
 
     for transaksi in daftar_transaksi:
         total_pendapatan += transaksi["total"]
-
         for item in transaksi["daftar_item"]:
             total_barang += item["jumlah"]
             jumlah_per_barang[item["nama"]] = (
@@ -334,11 +280,10 @@ def tampilkan_laporan(nama_file):
 
     if jumlah_per_barang:
         jumlah_terbanyak = max(jumlah_per_barang.values())
-        barang_terlaris = [
-            nama
-            for nama, jumlah in jumlah_per_barang.items()
-            if jumlah == jumlah_terbanyak
-        ]
+        barang_terlaris = []
+        for nama, jumlah in jumlah_per_barang.items():
+            if jumlah == jumlah_terbanyak:
+                barang_terlaris.append(nama)
         print(
             f"Barang terlaris     : {', '.join(barang_terlaris)} "
             f"({jumlah_terbanyak} item)"
@@ -347,10 +292,8 @@ def tampilkan_laporan(nama_file):
     print("\n--- Riwayat Transaksi ---")
     for nomor, transaksi in enumerate(daftar_transaksi, start=1):
         print(f"{nomor}. {transaksi['waktu']}")
-
         for item in transaksi["daftar_item"]:
             print(f"   - {item['nama']} x{item['jumlah']} = Rp {item['subtotal']:,}")
-
         print(
             f"   Total: Rp {transaksi['total']:,} "
             f"| Diskon: Rp {transaksi['diskon']:,} "
@@ -381,7 +324,6 @@ def proses_transaksi(data_stok, daftar_item):
     print(f"Total tagihan    : Rp {total:,}")
 
     bayar = input_angka("Jumlah uang dibayarkan (Rp): ", 1)
-
     if bayar < total:
         print(f"Uang kurang Rp {total - bayar:,}. Transaksi dibatalkan.")
         return None
@@ -401,9 +343,7 @@ def proses_transaksi(data_stok, daftar_item):
     transaksi = {
         "waktu": datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
         "daftar_item": daftar_item,
-        "subtotal": subtotal,
-        "diskon_member": diskon_member,
-        "diskon_promo": diskon_promo,
+        "diskon": diskon_member + diskon_promo,
         "total": total,
         "bayar": bayar,
         "kembalian": kembalian,
@@ -420,7 +360,6 @@ def proses_transaksi(data_stok, daftar_item):
 
 
 def tampilkan_ringkasan_sesi(daftar_transaksi):
-    """Menampilkan ringkasan transaksi dan barang terlaris pada sesi ini."""
     print("\n=== RINGKASAN SESI KASIR ===")
 
     if not daftar_transaksi:
@@ -433,7 +372,6 @@ def tampilkan_ringkasan_sesi(daftar_transaksi):
 
     for transaksi in daftar_transaksi:
         total_pendapatan += transaksi["total"]
-
         for item in transaksi["daftar_item"]:
             total_barang += item["jumlah"]
             jumlah_per_barang[item["nama"]] = (
@@ -446,11 +384,10 @@ def tampilkan_ringkasan_sesi(daftar_transaksi):
 
     if jumlah_per_barang:
         jumlah_terbanyak = max(jumlah_per_barang.values())
-        barang_terlaris = [
-            nama
-            for nama, jumlah in jumlah_per_barang.items()
-            if jumlah == jumlah_terbanyak
-        ]
+        barang_terlaris = []
+        for nama, jumlah in jumlah_per_barang.items():
+            if jumlah == jumlah_terbanyak:
+                barang_terlaris.append(nama)
         print(
             f"Barang terlaris     : {', '.join(barang_terlaris)} "
             f"({jumlah_terbanyak} item)"
