@@ -1,7 +1,7 @@
 # Format: Nama Barang|Stok|Harga
 Nasi Goreng|20|12000
 Mie Ayam|15|10000
-Es Teh|30|3000
+Es Teh|20|3000
 Air Mineral|40|2000
 Roti Bakar|10|8000
-Pisang Goreng|25|2000
+Pisang Goreng|20|2000

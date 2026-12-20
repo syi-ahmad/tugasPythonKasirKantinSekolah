@@ -1,0 +1,14 @@
+# Transaksi 2026-12-20 13:49:21
+Pisang Goreng|5|2000|10000
+total=10000
+diskon=0
+bayar=100000
+kembalian=90000
+
+# Transaksi 2026-12-20 13:51:43
+Es Teh|10|3000|30000
+total=30000
+diskon=0
+bayar=50000
+kembalian=20000
+

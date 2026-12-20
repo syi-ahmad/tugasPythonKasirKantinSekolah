@@ -31,6 +31,7 @@ def input_ya_tidak(pesan):
 
 
 def muat_stok(nama_file):
+    """Membaca data stok dari file teks."""
     data_stok = {}
 
     try:
@@ -119,6 +120,7 @@ def hitung_diskon_promo(kode_promo, total_setelah_member):
 
 
 def input_banyak_barang(data_stok):
+    """Meminta daftar barang yang dibeli dan memeriksa stoknya."""
     daftar_item = []
 
     print("\nKetik nama barang sesuai daftar stok.")
@@ -144,6 +146,7 @@ def input_banyak_barang(data_stok):
             continue
 
         info = data_stok[nama]
+        # Hitung barang yang sudah dipilih dalam transaksi ini
         sudah_dipilih = 0
         for item in daftar_item:
             if item["nama"] == nama:
@@ -198,6 +201,7 @@ def simpan_transaksi(nama_file, transaksi):
 
 
 def baca_riwayat(nama_file):
+    """Membaca riwayat transaksi dari file."""
     daftar_transaksi = []
     transaksi = None
 
@@ -206,6 +210,7 @@ def baca_riwayat(nama_file):
             for baris in file:
                 baris = baris.strip()
 
+                # Baris kosong menandai akhir satu transaksi
                 if baris == "":
                     if transaksi is not None:
                         daftar_transaksi.append(transaksi)
@@ -250,15 +255,8 @@ def baca_riwayat(nama_file):
     return daftar_transaksi
 
 
-def tampilkan_laporan(nama_file):
-    daftar_transaksi = baca_riwayat(nama_file)
-
-    print("\n=== LAPORAN PENDAPATAN ===")
-
-    if not daftar_transaksi:
-        print("Belum ada transaksi yang tersimpan.")
-        return
-
+def hitung_ringkasan(daftar_transaksi):
+    """Menghitung total pendapatan, jumlah barang, dan barang terlaris."""
     total_pendapatan = 0
     total_barang = 0
     jumlah_per_barang = {}
@@ -271,19 +269,41 @@ def tampilkan_laporan(nama_file):
                 jumlah_per_barang.get(item["nama"], 0) + item["jumlah"]
             )
 
-    print(f"Jumlah transaksi    : {len(daftar_transaksi)}")
-    print(f"Total pendapatan    : Rp {total_pendapatan:,}")
-    print(f"Total barang terjual: {total_barang} item")
-
+    barang_terlaris = []
+    jumlah_terbanyak = 0
     if jumlah_per_barang:
         jumlah_terbanyak = max(jumlah_per_barang.values())
-        barang_terlaris = []
         for nama, jumlah in jumlah_per_barang.items():
             if jumlah == jumlah_terbanyak:
                 barang_terlaris.append(nama)
+
+    return {
+        "total_pendapatan": total_pendapatan,
+        "total_barang": total_barang,
+        "barang_terlaris": barang_terlaris,
+        "jumlah_terbanyak": jumlah_terbanyak,
+    }
+
+
+def tampilkan_laporan(nama_file):
+    daftar_transaksi = baca_riwayat(nama_file)
+
+    print("\n=== LAPORAN PENDAPATAN ===")
+
+    if not daftar_transaksi:
+        print("Belum ada transaksi yang tersimpan.")
+        return
+
+    ringkasan = hitung_ringkasan(daftar_transaksi)
+
+    print(f"Jumlah transaksi    : {len(daftar_transaksi)}")
+    print(f"Total pendapatan    : Rp {ringkasan['total_pendapatan']:,}")
+    print(f"Total barang terjual: {ringkasan['total_barang']} item")
+
+    if ringkasan["barang_terlaris"]:
         print(
-            f"Barang terlaris     : {', '.join(barang_terlaris)} "
-            f"({jumlah_terbanyak} item)"
+            f"Barang terlaris     : {', '.join(ringkasan['barang_terlaris'])} "
+            f"({ringkasan['jumlah_terbanyak']} item)"
         )
 
     print("\n--- Riwayat Transaksi ---")
@@ -300,6 +320,7 @@ def tampilkan_laporan(nama_file):
 
 
 def proses_transaksi(data_stok, daftar_item):
+    """Menghitung total, memproses pembayaran, dan menyimpan transaksi."""
     subtotal = 0
     for item in daftar_item:
         subtotal += item["subtotal"]
@@ -327,6 +348,7 @@ def proses_transaksi(data_stok, daftar_item):
     kembalian = bayar - total
     print(f"Kembalian        : Rp {kembalian:,}")
 
+    # Stok baru dikurangi setelah pembayaran cukup
     for item in daftar_item:
         data_stok[item["nama"]]["stok"] -= item["jumlah"]
 
@@ -346,6 +368,7 @@ def proses_transaksi(data_stok, daftar_item):
     }
 
     if not simpan_transaksi(FILE_RIWAYAT, transaksi):
+        # Kembalikan stok jika riwayat gagal disimpan
         for item in daftar_item:
             data_stok[item["nama"]]["stok"] += item["jumlah"]
         simpan_stok(FILE_STOK, data_stok)
@@ -362,41 +385,28 @@ def tampilkan_ringkasan_sesi(daftar_transaksi):
         print("Belum ada transaksi berhasil pada sesi ini.")
         return
 
-    total_pendapatan = 0
-    total_barang = 0
-    jumlah_per_barang = {}
-
-    for transaksi in daftar_transaksi:
-        total_pendapatan += transaksi["total"]
-        for item in transaksi["daftar_item"]:
-            total_barang += item["jumlah"]
-            jumlah_per_barang[item["nama"]] = (
-                jumlah_per_barang.get(item["nama"], 0) + item["jumlah"]
-            )
+    ringkasan = hitung_ringkasan(daftar_transaksi)
 
     print(f"Transaksi berhasil  : {len(daftar_transaksi)}")
-    print(f"Total pendapatan    : Rp {total_pendapatan:,}")
-    print(f"Total barang terjual: {total_barang} item")
+    print(f"Total pendapatan    : Rp {ringkasan['total_pendapatan']:,}")
+    print(f"Total barang terjual: {ringkasan['total_barang']} item")
 
-    if jumlah_per_barang:
-        jumlah_terbanyak = max(jumlah_per_barang.values())
-        barang_terlaris = []
-        for nama, jumlah in jumlah_per_barang.items():
-            if jumlah == jumlah_terbanyak:
-                barang_terlaris.append(nama)
+    if ringkasan["barang_terlaris"]:
         print(
-            f"Barang terlaris     : {', '.join(barang_terlaris)} "
-            f"({jumlah_terbanyak} item)"
+            f"Barang terlaris     : {', '.join(ringkasan['barang_terlaris'])} "
+            f"({ringkasan['jumlah_terbanyak']} item)"
         )
 
 
 def main():
+    """Menjalankan menu utama kasir sampai pengguna memilih keluar."""
     data_stok = muat_stok(FILE_STOK)
     transaksi_sesi = []
 
     print("=== PROGRAM KASIR KANTIN SEKOLAH ===")
     print("Selamat datang! Pilih menu dengan mengetik angka.")
 
+    # Menu ditampilkan berulang sampai kasir memilih keluar
     while True:
         print("\n--- MENU UTAMA ---")
         print("1. Transaksi baru")

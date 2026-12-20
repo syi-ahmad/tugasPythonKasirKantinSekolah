@@ -86,6 +86,7 @@ Daftar fungsi utama di dalam kode:
 | `input_banyak_barang` | Meminta daftar barang yang dibeli, memeriksa stok, dan menangani `batal`. |
 | `simpan_transaksi` | Menambahkan satu transaksi berhasil ke file riwayat. |
 | `baca_riwayat` | Membaca file riwayat menjadi daftar transaksi. |
+| `hitung_ringkasan` | Menghitung total pendapatan, jumlah barang terjual, dan barang terlaris dari daftar transaksi. |
 | `tampilkan_laporan` | Menampilkan total pendapatan, jumlah transaksi, barang terjual, dan riwayat. |
 | `proses_transaksi` | Menghitung diskon, memproses pembayaran, mengurangi stok, dan menyimpan transaksi. |
 | `tampilkan_ringkasan_sesi` | Menampilkan ringkasan transaksi dan barang terlaris pada sesi kasir. |
@@ -102,12 +103,12 @@ Format file data:
 |---|---|
 | Perulangan `while` untuk menu/alur | Menu utama di `main()`, input angka, input barang, dan pembayaran. |
 | `if`, `elif`, `else` | Percabangan menu di `main()`, validasi input, dan perhitungan diskon. |
-| Minimal 3 fungsi ber-docstring | Belum terpenuhi: kode saat ini tidak memakai docstring. |
-| List, dict, atau tuple | `data_stok` (dict), `daftar_item` (list of dict), `transaksi_sesi` (list), `jumlah_dipilih` (dict), serta tuple `("ya", "y")` dan `("tidak", "t")`. |
+| Minimal 3 fungsi ber-docstring | Ada 16 fungsi; docstring ditulis pada 6 fungsi: `muat_stok`, `input_banyak_barang`, `baca_riwayat`, `hitung_ringkasan`, `proses_transaksi`, dan `main`. |
+| List, dict, atau tuple | `data_stok` (dict), `daftar_item` (list of dict), `transaksi_sesi` (list), `ringkasan` (dict), serta tuple `("ya", "y")` dan `("tidak", "t")`. |
 | Membaca/menyimpan file `.txt` | `muat_stok`, `simpan_stok`, `simpan_transaksi`, dan `baca_riwayat`. |
 | `try-except` | Di `input_angka`, `muat_stok`, `simpan_stok`, `simpan_transaksi`, dan `baca_riwayat`. |
-| Variabel mudah dipahami | Nama seperti `daftar_item`, `data_stok`, `total_tagihan`, `diskon_member`, `kembalian`. |
-| Menghindari kode berulang | Input angka, input ya/tidak, cek stok, simpan, dan baca file dibungkus fungsi. |
+| Variabel mudah dipahami | Nama seperti `daftar_item`, `data_stok`, `total`, `diskon_member`, `kembalian`. |
+| Menghindari kode berulang | Input, simpan/baca file, dan perhitungan ringkasan laporan/sesi dibungkus fungsi; perhitungan ringkasan memakai `hitung_ringkasan`. |
 | Input salah tidak membuat program berhenti | Semua input divalidasi dan diulang; file rusak/hilang ditangani dengan pesan. |
 
 ### Perubahan dari Fase 2
