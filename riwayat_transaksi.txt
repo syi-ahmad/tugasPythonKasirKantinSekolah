@@ -12,3 +12,10 @@ diskon=0
 bayar=50000
 kembalian=20000
 
+# Transaksi 2026-12-20 14:20:22
+Es Teh|1|3000|3000
+total=3000
+diskon=0
+bayar=5000
+kembalian=2000
+

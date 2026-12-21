@@ -2,17 +2,12 @@
 
 ## 1. Identitas
 
-> Bagian ini sengaja dikosongkan. Isi dengan data kamu sendiri sebelum dikumpulkan.
-
 | Keterangan | Isi |
 |---|---|
-| Nama Lengkap | ................................................ |
-| Kelas | ................................................ |
-| NIS / NIM | ................................................ |
-| Nama Sekolah | ................................................ |
-| Mata Pelajaran | ................................................ |
-| Guru Pembimbing | ................................................ |
-| Tanggal Pengumpulan | ................................................ |
+| Nama Lengkap | Ubaidillah Syifa Ahmad |
+| Kelas | XII B |
+| Judul Proyek | Kasir Kantin Sekolah |
+| Tanggal Pengumpulan | 20 Desember 2026 |
 
 ## 2. Deskripsi Program
 
@@ -122,51 +117,46 @@ Format file data:
 
 ## 5. Bukti Pengujian
 
-> Bagian screenshot sengaja dikosongkan. Jalankan sendiri programnya, ambil screenshot terminal, lalu tempel di kolom yang tersedia (ganti tulisan pada kolom Screenshot). Jangan mengisi hasil yang tidak benar-benar kamu jalankan.
+> Skenario 1–4 sudah memakai screenshot asli dari pengujian program. Skenario 5–12 masih berupa placeholder; jalankan sendiri skenario tersebut, ambil screenshot terminal, lalu ganti tulisan placeholder dengan gambar bukti yang sesuai. Jangan mengisi hasil yang tidak benar-benar dijalankan.
 
-Saran nama file screenshot: `bukti_01_menu_salah.png`, `bukti_02_lihat_stok.png`, dan seterusnya.
+Screenshot bukti yang sudah tersedia: `bukti_01_menu_salah.png`, `bukti_02_lihat_stok.png`, `bukti_03_transaksi_berhasil.png`, dan `bukti_04_stok_setelah_restart.png`. Untuk skenario berikutnya, gunakan nama seperti `bukti_05_tambah_stok.png` dan seterusnya.
+
+**Jumlah bukti screenshot asli:** 4 bukti. Laporan ini sudah memenuhi syarat minimal 3 bukti pengujian dari tugas.
 
 | No | Skenario yang diuji | Contoh input / aksi | Hasil yang diharapkan | Screenshot |
 |---|---|---|---|---|
-| 1 | Pilihan menu salah | Pada menu utama ketik `9` | Muncul "Pilihan tidak valid. Masukkan angka 1 sampai 5.", lalu menu tampil lagi. | *(tempel screenshot di sini)* |
-| 2 | Melihat stok | Pilih menu `2` | Daftar barang, stok, dan harga tampil. | *(tempel screenshot di sini)* |
-| 3 | Menambah stok | Menu `3` → `Nasi Goreng` → `5` | Stok Nasi Goreng bertambah 5 dan tersimpan. Setelah program ditutup lalu dibuka lagi, stok tetap bertambah. | *(tempel screenshot di sini)* |
-| 4 | Transaksi normal dan batal item terakhir | Menu `1` → `Nasi Goreng` → jumlah `2` → harga `12000` → `Es Teh` → jumlah `1` → harga `3000` → `batal` → `Es Teh` → jumlah `1` → harga `3000` → Enter | Es Teh pertama dibatalkan, lalu ditambahkan lagi. Subtotal Rp27.000. | *(tempel screenshot di sini)* |
-| 5 | Diskon member dan promo HEMAT5K | Lanjutan nomor 4: member `ya`, promo `HEMAT5K`, bayar `30000` | Diskon member Rp1.350, diskon promo Rp5.000, total tagihan Rp20.650, kembalian Rp9.350, transaksi tersimpan. | *(tempel screenshot di sini)* |
-| 6 | Jumlah melebihi stok | Menu `1` → `Nasi Goreng` → jumlah `99` | Muncul pesan stok tidak cukup dan program meminta jumlah lagi tanpa berhenti. | *(tempel screenshot di sini)* |
-| 7 | Input bukan angka | Jumlah `dua`, harga `seribu`, atau uang bayar `abc` | Muncul "Input harus berupa angka bulat. Coba lagi." lalu program meminta input lagi. | *(tempel screenshot di sini)* |
-| 8 | Pembayaran kurang | Beli 1 Nasi Goreng (jumlah `1`, harga Enter = Rp12.000), bayar `1000` | Muncul pesan uang kurang dan transaksi dibatalkan. Saat menu `2` dibuka, stok Nasi Goreng tidak berkurang. | *(tempel screenshot di sini)* |
-| 9 | Kode promo salah | Isi kode promo `PROMO` | Muncul "Kode promo tidak valid." dan total tidak mendapat potongan promo. | *(tempel screenshot di sini)* |
-| 10 | Laporan pendapatan setelah program dibuka ulang | Tutup program, jalankan lagi, pilih menu `4` | Jumlah transaksi, total pendapatan, total barang terjual, barang terlaris, dan riwayat transaksi tetap tampil. | *(tempel screenshot di sini)* |
+| 1 | Pilihan menu salah | Pada menu utama ketik `7` | Muncul "Pilihan tidak valid. Masukkan angka 1 sampai 5.", lalu menu tampil lagi. | ![Bukti pilihan menu salah](bukti_01_menu_salah.png) |
+| 2 | Melihat stok | Pilih menu `2` | Daftar barang, stok, dan harga tampil. | ![Bukti daftar stok](bukti_02_lihat_stok.png) |
+| 3 | Transaksi berhasil (tanpa diskon) | Menu `1` → `es teh` → jumlah `1` → harga satuan langsung Enter (default Rp3.000) → Enter pada nama barang → member `tidak` → promo dikosongkan → bayar `5000` | Subtotal dan total tagihan Rp3.000, kembalian Rp2.000, lalu muncul pesan "Transaksi berhasil disimpan." | ![Bukti transaksi berhasil](bukti_03_transaksi_berhasil.png) |
+| 4 | Stok tersimpan setelah program dijalankan ulang | Setelah transaksi Es Teh x1, keluar dari program lalu jalankan lagi `python3 kasir-kantin-sekolah.py` dan pilih menu `2` | Daftar stok menampilkan Es Teh tersisa 19 (sebelumnya 20), jadi pengurangan stok tersimpan ke `stok_barang.txt` dan tetap ada setelah restart. Ringkasan sesi sebelumnya juga menampilkan barang terlaris Es Teh (1 item). | ![Bukti stok setelah restart](bukti_04_stok_setelah_restart.png) |
+| 5 | Menambah stok | Menu `3` → `Nasi Goreng` → `5` | Stok Nasi Goreng bertambah 5 dan tersimpan. Setelah program ditutup lalu dibuka lagi, stok tetap bertambah. | *(tempel screenshot di sini)* |
+| 6 | Transaksi normal dan batal item terakhir | Menu `1` → `Nasi Goreng` → jumlah `2` → harga `12000` → `Es Teh` → jumlah `1` → harga `3000` → `batal` → `Es Teh` → jumlah `1` → harga `3000` → Enter | Es Teh pertama dibatalkan, lalu ditambahkan lagi. Subtotal Rp27.000. | *(tempel screenshot di sini)* |
+| 7 | Diskon member dan promo HEMAT5K | Lanjutan nomor 6: member `ya`, promo `HEMAT5K`, bayar `30000` | Diskon member Rp1.350, diskon promo Rp5.000, total tagihan Rp20.650, kembalian Rp9.350, transaksi tersimpan. | *(tempel screenshot di sini)* |
+| 8 | Jumlah melebihi stok | Menu `1` → `Nasi Goreng` → jumlah `99` | Muncul pesan stok tidak cukup dan program meminta jumlah lagi tanpa berhenti. | *(tempel screenshot di sini)* |
+| 9 | Input bukan angka | Jumlah `dua`, harga `seribu`, atau uang bayar `abc` | Muncul "Input harus berupa angka bulat. Coba lagi." lalu program meminta input lagi. | *(tempel screenshot di sini)* |
+| 10 | Pembayaran kurang | Beli 1 Nasi Goreng (jumlah `1`, harga Enter = Rp12.000), bayar `1000` | Muncul pesan uang kurang dan transaksi dibatalkan. Saat menu `2` dibuka, stok Nasi Goreng tidak berkurang. | *(tempel screenshot di sini)* |
+| 11 | Kode promo salah | Isi kode promo `PROMO` | Muncul "Kode promo tidak valid." dan total tidak mendapat potongan promo. | *(tempel screenshot di sini)* |
+| 12 | Laporan pendapatan setelah program dibuka ulang | Tutup program, jalankan lagi, pilih menu `4` | Jumlah transaksi, total pendapatan, total barang terjual, barang terlaris, dan riwayat transaksi tetap tampil. | *(tempel screenshot di sini)* |
 
 ## 6. Refleksi
 
-> Jawab pertanyaan berikut dengan pengalamanmu sendiri setelah mengerjakan dan mencoba program ini.
-
 1. Bagian mana dari program ini yang paling sulit kamu pahami atau kerjakan? Mengapa?
-   - Jawaban:
-     <br><br><br>
+   - Jawaban: Bagian yang paling sulit adalah mencari letak error saat program dijalankan, karena pesan error belum tentu langsung menunjuk bagian kode yang bermasalah. Saya mengatasinya dengan membaca pesan error untuk mengetahui penyebabnya, lalu memeriksa kode yang berhubungan dengan error tersebut dan mencoba menjalankan program lagi.
 
 2. Bagaimana cara program memastikan barang yang dijual tidak melebihi stok yang tersedia?
-   - Jawaban:
-     <br><br><br>
+   - Jawaban: Program memeriksa apakah nama barang ada di `data_stok`. Untuk barang yang sama dalam satu transaksi, jumlah yang sudah dipilih dijumlahkan lalu dikurangkan dari stok. Jika sisa stok habis atau jumlah beli melebihi sisa stok, program menolak dan meminta jumlah lain. Stok baru dikurangi setelah pembayaran cukup, jadi transaksi yang dibatalkan tidak mengubah stok.
 
 3. Mengapa stok dan riwayat transaksi perlu disimpan ke file `.txt`? Apa yang terjadi jika tidak disimpan?
-   - Jawaban:
-     <br><br><br>
+   - Jawaban: Agar data stok dan riwayat transaksi tidak hilang saat program ditutup. Jika tidak disimpan ke file `.txt`, perubahan stok akan hilang dan laporan pendapatan tidak dapat membaca transaksi dari sesi sebelumnya.
 
 4. Di bagian mana `try-except` sangat membantu? Berikan satu contoh input salah yang berhasil ditangani program.
-   - Jawaban:
-     <br><br><br>
+   - Jawaban: `try-except` sangat membantu saat input bukan angka dan saat membaca atau menulis file. Contohnya, ketika jumlah beli diketik `dua`, program gagal mengubahnya menjadi bilangan bulat, menangkap error tersebut, lalu menampilkan "Input harus berupa angka bulat. Coba lagi." tanpa berhenti.
 
 5. Apa perbedaan fungsi diskon member dan fungsi diskon promo pada program ini?
-   - Jawaban:
-     <br><br><br>
+   - Jawaban: Diskon member diberikan jika pembeli member dan besarnya 5% dari subtotal. Diskon promo memakai kode `HEMAT5K`, nilainya tetap Rp5.000, dan hanya berlaku jika belanja setelah diskon member minimal Rp5.000. Jika kode promo salah atau syaratnya tidak terpenuhi, promo tidak diberikan.
 
 6. Jika kamu diberi kesempatan mengembangkan program lagi, fitur apa yang ingin kamu tambahkan? Jelaskan singkat alasannya.
-   - Jawaban:
-     <br><br><br>
+   - Jawaban: Saya ingin menambahkan fitur cetak struk dan pencatatan barang hilang atau kerugian stok. Struk berguna sebagai bukti belanja pembeli, sedangkan pencatatan barang hilang atau rusak membantu kasir mengetahui kerugian dan menjaga data stok tetap sesuai.
 
 7. Pelajaran apa yang kamu dapatkan tentang menulis program yang rapi dan mudah dibaca?
-   - Jawaban:
-     <br><br><br>
+   - Jawaban: Saya belajar bahwa nama variabel yang jelas, fungsi untuk tugas yang berulang, komentar secukupnya, dan docstring membuat program lebih mudah dibaca. Perulangan `while` paling bermanfaat karena dipakai untuk menjalankan menu dan meminta ulang input sampai benar.

@@ -7,13 +7,13 @@ Sebelum merekam:
 - Buka terminal di folder proyek, lalu jalankan `python3 kasir-kantin-sekolah.py`.
 - Perbesar ukuran huruf terminal agar mudah dibaca di video.
 - Tutup notifikasi atau aplikasi lain yang bisa mengganggu rekaman.
-- Jika ingin merekam dari kondisi data awal, salin dulu file `stok_barang.txt` dan `riwayat_transaksi.txt` sebagai cadangan sebelum mencoba demonstrasi.
+- Sebelum mencoba demonstrasi, salin dulu file `stok_barang.txt` dan `riwayat_transaksi.txt` ke folder cadangan. Setelah selesai merekam atau mencoba, kembalikan salinan cadangan tersebut agar data asli tidak berubah.
 
 ## Naskah Presentasi (Sekitar 3 Menit)
 
 ### Pembukaan (0:00–0:20)
 
-"Selamat pagi, Bapak/Ibu guru dan teman-teman. Nama saya [isi nama], dari kelas [isi kelas]. Pada video ini saya akan memperkenalkan dan mendemonstrasikan program Python sederhana yang saya buat, yaitu **Kasir Kantin Sekolah**."
+"Selamat pagi, Bapak/Ibu guru dan teman-teman. Nama saya Ubaidillah Syifa Ahmad, dari kelas XII B. Pada video ini saya akan memperkenalkan dan mendemonstrasikan program Python sederhana yang saya buat, yaitu **Kasir Kantin Sekolah**."
 
 ### Tujuan Program (0:20–0:40)
 
@@ -37,7 +37,7 @@ Sebelum merekam:
 
 ### Penutup (2:25–2:55)
 
-"Program ini dibangun menggunakan materi Python dasar, yaitu perulangan `while`, percabangan `if`, `elif`, dan `else`, fungsi dengan docstring, list dan dictionary, pengolahan file teks, serta `try-except`. Program ini masih sederhana dan bisa dikembangkan lagi, misalnya dengan fitur menambah barang baru atau mencetak struk. Terima kasih sudah menonton. Wassalamualaikum warahmatullahi wabarakatuh."
+"Program ini dibangun menggunakan materi Python dasar, yaitu perulangan `while`, percabangan `if`, `elif`, dan `else`, fungsi dengan docstring, list dan dictionary, pengolahan file teks, serta `try-except`. Program ini masih sederhana dan bisa dikembangkan lagi, misalnya dengan fitur menambah barang baru, mencetak struk, atau mencatat barang hilang dan kerugian stok. Terima kasih sudah menonton. Wassalamualaikum warahmatullahi wabarakatuh."
 
 ## Urutan Demonstrasi Program
 
@@ -56,7 +56,7 @@ Lakukan demonstrasi sambil membaca naskah di atas. Jika waktu hampir habis, pili
    - Uang dibayarkan: `30000`
 4. **Tunjukkan hasil perhitungan:** subtotal Rp27.000, diskon member Rp1.350, diskon promo Rp5.000, total tagihan Rp20.650, dan kembalian Rp9.350.
 5. **Demonstrasi input salah (pilih 2–3 saja):**
-   - Menu utama: ketik `9` → muncul pesan pilihan tidak valid.
+   - Menu utama: ketik `7` → muncul pesan pilihan tidak valid.
    - Saat transaksi: jumlah `dua` → muncul pesan harus angka bulat.
    - Jumlah `99` → muncul pesan stok tidak cukup.
    - Harga satuan `seribu` → muncul pesan harus angka bulat.
@@ -96,7 +96,7 @@ Lakukan demonstrasi sambil membaca naskah di atas. Jika waktu hampir habis, pili
 
 | Bagian | Input salah | Respons program |
 |---|---|---|
-| Menu utama | `9` | Pilihan tidak valid. Masukkan angka 1 sampai 5. |
+| Menu utama | `7` | Pilihan tidak valid. Masukkan angka 1 sampai 5. |
 | Nama barang | `Pizza` | Barang tidak ada di daftar stok. |
 | Jumlah beli | `dua` | Input harus berupa angka bulat. Coba lagi. |
 | Jumlah beli | `99` (melebihi stok) | Stok tidak cukup. Sisa stok Nasi Goreng: 18. |
